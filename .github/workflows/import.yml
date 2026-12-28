@@ -1,0 +1,28 @@
+name: Import files from old site
+on:
+  push:
+    paths: [".github/workflows/import.yml"]
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -e
+          mkdir -p assets s
+          curl -fsSL -H "Accept: image/jpeg" -o assets/julian-langer.jpg "https://images.squarespace-cdn.com/content/v1/5d9bb442f46a8a62857afb3a/8b2639c7-c138-404d-b071-23087780927a/DSC_0334.jpg?format=original"
+          curl -fsSL -o s/cv_julianlanger-ht4s.pdf "https://www.julianlanger.org/s/cv_julianlanger-ht4s.pdf"
+          file assets/julian-langer.jpg s/cv_julianlanger-ht4s.pdf
+          file s/cv_julianlanger-ht4s.pdf | grep -q PDF
+          npm pack @fontsource-variable/figtree@6.0.0 --silent
+          tar xzf fontsource-variable-figtree-6.0.0.tgz
+          cp package/files/figtree-latin-wght-*.woff2 assets/
+          cp package/LICENSE assets/FONT-LICENSE.txt
+          touch .nojekyll
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .nojekyll assets s
+          git commit -m "Import photo, CV and font"
+          git push
