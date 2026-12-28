@@ -1,0 +1,40 @@
+/* Figtree (open licence, self-hosted) stands in for Squarespace's Proxima Nova */
+@font-face{font-family:Figtree;src:url(figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Figtree;src:url(figtree-latin-wght-italic.woff2) format("woff2");font-weight:300 900;font-style:italic;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#666;font:400 14px/1.6 Figtree,"Helvetica Neue",Arial,sans-serif;letter-spacing:.02em}
+a{color:#3f367c;text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible,button:focus-visible{outline:2px solid #3f367c;outline-offset:3px}
+.page{max-width:1233px;padding:50px;display:grid;grid-template-columns:250px minmax(0,1fr)}
+.name{margin:0;font-size:27px;line-height:1.2;font-weight:700;letter-spacing:0}
+.name a{color:#121212}
+.name a:hover{text-decoration:none}
+nav ul{list-style:none;margin:53px 0 0;padding:0 3px}
+nav li{line-height:30px}
+nav a{color:#1f1f1f;font-weight:500}
+nav a:hover,nav a[aria-current]{color:#767676;text-decoration:none}
+.menu{display:none}
+p{margin:0 0 14px}
+h2{margin:0;font-size:20.8px;line-height:1.2;font-weight:500;letter-spacing:.01em;color:#121212}
+.about,section{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:34px}
+.about img{grid-column:span 5;width:100%;height:auto;aspect-ratio:348/475;object-fit:cover;display:block}
+.about div{grid-column:span 7;padding-top:150px}
+.sections{padding-top:82px}
+section{border-top:1px solid #d9d9d9;padding:48px 0 36px}
+section h2{grid-column:span 3}
+section div{grid-column:span 9}
+section:last-child{border-bottom:1px solid #d9d9d9}
+@media (max-width:800px){
+ .page{display:block;padding:20px}
+ header{position:relative;margin-bottom:70px}
+ .menu{display:block;position:absolute;right:0;top:0;padding:4px 0;border:0;background:none;font:600 14px/1.6 Figtree,Arial,sans-serif;color:#767676;cursor:pointer}
+ nav ul{display:none;margin-top:20px}
+ nav.open ul{display:block}
+ nav li{line-height:40px}
+ .about,section{display:block}
+ .about div{padding-top:75px}
+ .sections{padding-top:0}
+ section{padding:32px 0 20px}
+ section h2{margin-bottom:18px}
+}
