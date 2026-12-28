@@ -22,8 +22,8 @@ summary:hover{text-decoration:underline}
 details p:first-of-type{margin-top:12px}
 h2{margin:0;font-size:21px;line-height:1.2;font-weight:500;letter-spacing:.01em;color:#121212}
 .about,section{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:34px}
-.about img{grid-column:span 5;width:100%;height:auto;aspect-ratio:348/475;object-fit:cover;display:block}
-.about div{grid-column:span 7;align-self:center}
+.about img{grid-column:span 4;width:100%;height:auto;aspect-ratio:348/475;object-fit:cover;display:block}
+.about div{grid-column:span 8;align-self:center}
 .sections{padding-top:82px}
 section{border-top:1px solid #d9d9d9;padding:48px 0 36px}
 section h2{grid-column:span 3}
@@ -37,7 +37,8 @@ section:last-child{border-bottom:1px solid #d9d9d9}
  nav.open ul{display:block}
  nav li{line-height:40px}
  .about,section{display:block}
- .about div{padding-top:40px}
+ .about img{width:62%}
+ .about div{padding-top:32px}
  .sections{padding-top:0}
  section{padding:32px 0 20px}
  section h2{margin-bottom:18px}
